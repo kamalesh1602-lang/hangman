@@ -1,0 +1,194 @@
+# ==============================
+# HANGMAN GAME PROJECT
+# ==============================
+
+import random
+
+# ------------------------------
+# Hangman ASCII Art
+# ------------------------------
+hangman_stages = [
+    """
+       -----
+       |   |
+           |
+           |
+           |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+           |
+           |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+       |   |
+           |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+      /|   |
+           |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+      /|\\  |
+           |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+      /|\\  |
+      /    |
+           |
+    =========
+    """,
+    """
+       -----
+       |   |
+       O   |
+      /|\\  |
+      / \\  |
+           |
+    =========
+    """
+]
+
+# ------------------------------
+# Word Lists
+# ------------------------------
+easy_words = ["cat", "dog", "sun", "book", "fish"]
+
+medium_words = ["apple", "tiger", "chair", "water", "planet"]
+
+hard_words = ["python", "computer", "program", "hangman", "developer"]
+
+# ------------------------------
+# Main Game Loop
+# ------------------------------
+score = 0
+
+while True:
+
+    print("\n==============================")
+    print("       HANGMAN GAME")
+    print("==============================")
+
+    # Difficulty Selection
+    print("\nSelect Difficulty Level")
+    print("1. Easy")
+    print("2. Medium")
+    print("3. Hard")
+
+    choice = input("Enter choice (1/2/3): ")
+
+    if choice == "1":
+        words = easy_words
+        level = "Easy"
+
+    elif choice == "2":
+        words = medium_words
+        level = "Medium"
+
+    elif choice == "3":
+        words = hard_words
+        level = "Hard"
+
+    else:
+        print("Invalid choice! Default level: Easy")
+        words = easy_words
+        level = "Easy"
+
+    # Random Word Selection
+    secret_word = random.choice(words)
+
+    guessed_letters = []
+    wrong_guesses = 0
+    max_wrong = 6
+
+    print("\nDifficulty Level:", level)
+
+    # Game Start
+    while wrong_guesses < max_wrong:
+
+        # Display Current Word
+        display_word = ""
+
+        for letter in secret_word:
+            if letter in guessed_letters:
+                display_word += letter + " "
+            else:
+                display_word += "_ "
+
+        print("\nWord:", display_word)
+
+        # Check Win Condition
+        if "_" not in display_word:
+            print("\n🎉 Congratulations! You Won!")
+            score += 10
+            print("Score:", score)
+            break
+
+        # Show Guessed Letters
+        print("Guessed Letters:", guessed_letters)
+
+        # Remaining Chances
+        print("Remaining Chances:", max_wrong - wrong_guesses)
+
+        # Show Hangman Art
+        print(hangman_stages[wrong_guesses])
+
+        # User Input
+        guess = input("Enter a letter: ").lower()
+
+        # Validation
+        if len(guess) != 1:
+            print("Please enter only one letter.")
+            continue
+
+        # Repeated Guess Check
+        if guess in guessed_letters:
+            print("You already guessed that letter.")
+            continue
+
+        guessed_letters.append(guess)
+
+        # Correct or Wrong Guess
+        if guess in secret_word:
+            print("Correct Guess!")
+        else:
+            print("Wrong Guess!")
+            wrong_guesses += 1
+
+    # Lose Condition
+    if wrong_guesses == max_wrong:
+        print(hangman_stages[wrong_guesses])
+        print("\n💀 Game Over!")
+        print("The word was:", secret_word)
+
+    # Play Again Option
+    play_again = input("\nDo you want to play again? (yes/no): ").lower()
+
+    if play_again != "yes":
+        print("\nFinal Score:", score)
+        print("Thanks for playing!")
+        break
